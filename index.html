@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>给你的生日惊喜</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f8f1e5;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #795b43;
+    padding: 20px;
+}
+
+.container {
+    text-align: center;
+    padding: 35px 22px;
+    max-width: 500px;
+    width: 100%;
+    background: #fffaf0;
+    border-radius: 30px;
+    box-shadow: 0 8px 25px rgba(121,91,67,0.12);
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: appear 0.7s ease;
+}
+
+h1 {
+    font-size: 27px;
+    color: #987451;
+    margin: 15px 0;
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #b49a7c;
+    margin-bottom: 25px;
+}
+
+.message {
+    line-height: 2;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+button {
+    background: #c9a77d;
+    color: white;
+    border: none;
+    padding: 13px 30px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 7px;
+}
+
+button:hover {
+    background: #ad8960;
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.94);
+}
+
+.bear img {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    cursor: pointer;
+    animation: float 2.5s infinite ease-in-out;
+}
+
+.friends {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin: 15px 0;
+}
+
+.friend img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    animation: float 2.5s infinite ease-in-out;
+}
+
+.speech {
+    display: inline-block;
+    background: #f3e5cf;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin: 12px 0 20px;
+}
+
+/* 蛋糕 */
+
+.cake-area {
+    position: relative;
+    width: 240px;
+    height: 190px;
+    margin: 30px auto;
+}
+
+.cake {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 100px;
+    background: linear-gradient(
+        to bottom,
+        #e6b98e 0%,
+        #d9a77e 75%,
+        #bd8962 100%
+    );
+    border-radius: 18px 18px 24px 24px;
+    box-shadow: 0 8px 0 #b9825c;
+    z-index: 1;
+}
+
+.cake-frosting {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 25px;
+    background: #fff0dc;
+    border-radius: 18px 18px 50% 50%;
+}
+
+.strawberries {
+    position: absolute;
+    top: -25px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    font-size: 27px;
+    z-index: 2;
+}
+
+.candles {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    z-index: 3;
+}
+
+.candle {
+    width: 12px;
+    height: 48px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff4d9,
+        #fff4d9 5px,
+        #e9a9a0 5px,
+        #e9a9a0 10px
+    );
+    border-radius: 4px;
+    position: relative;
+}
+
+.flame {
+    position: absolute;
+    top: -22px;
+    left: 2px;
+    width: 9px;
+    height: 17px;
+    background: #ffc857;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #ffc857;
+    animation: flicker 0.5s infinite alternate;
+}
+
+.candle.out .flame {
+    display: none;
+}
+
+.wish {
+    display: none;
+    background: #f7ead8;
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 20px;
+    line-height: 2;
+}
+
+.wish.show {
+    display: block;
+    animation: appear 0.8s ease;
+}
+
+/* 礼物屋 */
+
+.gift-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 30px 0;
+}
+
+.gift-box {
+    background: #f7ead8;
+    border-radius: 20px;
+    padding: 18px 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 2px solid transparent;
+}
+
+.gift-box:hover {
+    transform: translateY(-8px);
+    background: #f2dfc5;
+}
+
+.gift-box.opened {
+    border-color: #d4b58f;
+}
+
+.gift-icon {
+    font-size: 42px;
+    display: block;
+    margin-bottom: 10px;
+    animation: float 2.5s infinite ease-in-out;
+}
+
+.gift-name {
+    font-size: 12px;
+    color: #987451;
+}
+
+.gift-box.opened .gift-icon {
+    animation: none;
+}
+
+.gift-content {
+    display: none;
+    background: #f7ead8;
+    border-radius: 22px;
+    padding: 25px 18px;
+    margin: 20px 0;
+    line-height: 2;
+}
+
+.gift-content.show {
+    display: block;
+    animation: appear 0.8s ease;
+}
+
+.gift-content h2 {
+    font-size: 21px;
+    color: #a77e54;
+    margin-bottom: 12px;
+}
+
+.lucky-icon {
+    font-size: 48px;
+    margin: 12px;
+}
+
+/* =================================
+   第四阶段：海边的秘密基地
+================================= */
+
+.beach-page {
+    background: linear-gradient(
+        to bottom,
+        #d9f1f3 0%,
+        #b5e1e5 35%,
+        #e5f1df 70%,
+        #f5dfbb 100%
+    );
+    border-radius: 24px;
+    padding: 25px 15px;
+    overflow: hidden;
+    position: relative;
+    color: #527b82;
+}
+
+.beach-page h1 {
+    color: #568c96;
+}
+
+.beach-page .subtitle {
+    color: #79a9ad;
+}
+
+.beach-intro {
+    padding: 15px 5px 25px;
+}
+
+.beach-intro-text {
+    line-height: 2.1;
+    font-size: 15px;
+    color: #527b82;
+    margin: 20px 0;
+}
+
+.beach-friends {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.beach-friends img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    animation: float 3s infinite ease-in-out;
+}
+
+.beach-friends img:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.beach-friends img:nth-child(3) {
+    animation-delay: 0.8s;
+}
+
+/* 海浪 */
+
+.ocean {
+    height: 65px;
+    position: relative;
+    margin: 10px -15px 0;
+    overflow: hidden;
+    background: #91d1d5;
+}
+
+.wave {
+    position: absolute;
+    left: -50%;
+    width: 200%;
+    height: 100px;
+    background: rgba(255,255,255,0.35);
+    border-radius: 45%;
+    animation: waveMove 7s linear infinite;
+}
+
+.wave:nth-child(2) {
+    top: 12px;
+    background: rgba(255,255,255,0.22);
+    animation-duration: 10s;
+    animation-direction: reverse;
+}
+
+@keyframes waveMove {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 新增：海边漂浮泡泡 */
+
+.bubble {
+    position: absolute;
+    bottom: -30px;
+    width: 13px;
+    height: 13px;
+    border: 1px solid rgba(255,255,255,0.75);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    animation: bubbleFloat 7s linear infinite;
+    pointer-events: none;
+}
+
+.bubble:nth-child(1) {
+    left: 12%;
+    animation-delay: 0s;
+}
+
+.bubble:nth-child(2) {
+    left: 35%;
+    width: 9px;
+    height: 9px;
+    animation-delay: 2s;
+}
+
+.bubble:nth-child(3) {
+    left: 65%;
+    width: 16px;
+    height: 16px;
+    animation-delay: 1s;
+}
+
+.bubble:nth-child(4) {
+    left: 85%;
+    width: 11px;
+    height: 11px;
+    animation-delay: 3s;
+}
+
+@keyframes bubbleFloat {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    85% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-220px);
+        opacity: 0;
+    }
+}
+
+/* 新增：海边装饰 */
+
+.beach-decoration {
+    font-size: 20px;
+    letter-spacing: 9px;
+    margin: 10px 0;
+    opacity: 0.8;
+    animation: float 3s infinite ease-in-out;
+}
+
+.beach-sparkle {
+    display: inline-block;
+    animation: sparkle 2s infinite ease-in-out;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* 三个小房间入口 */
+
+.beach-menu {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 13px;
+    margin: 25px 0;
+}
+
+.beach-card {
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 22px;
+    padding: 19px 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: left;
+    color: #527b82;
+}
+
+.beach-card:hover {
+    transform: translateY(-4px);
+    background: #ffffff;
+    box-shadow: 0 7px 18px rgba(82,123,130,0.12);
+}
+
+.beach-card:active {
+    transform: scale(0.97);
+}
+
+.beach-card-icon {
+    font-size: 34px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 12px;
+}
+
+.beach-card strong {
+    font-size: 16px;
+}
+
+.beach-card small {
+    display: block;
+    margin-top: 6px;
+    margin-left: 50px;
+    font-size: 12px;
+    color: #81a6a7;
+}
+
+/* 输入内容区域 */
+
+.beach-room {
+    display: none;
+    background: rgba(255,255,255,0.82);
+    border-radius: 23px;
+    padding: 23px 16px;
+    margin: 20px 0;
+    animation: appear 0.5s ease;
+    color: #527b82;
+}
+
+.beach-room.show {
+    display: block;
+}
+
+.beach-room h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: #568c96;
+}
+
+.beach-room p {
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+    color: #7b9fa1;
+}
+
+.beach-room textarea {
+    width: 100%;
+    min-height: 110px;
+    border: 1px solid #c5e1df;
+    border-radius: 15px;
+    padding: 13px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    color: #527b82;
+    background: #fbffff;
+    resize: vertical;
+    outline: none;
+    line-height: 1.7;
+}
+
+.beach-room textarea:focus {
+    border-color: #8cc7ca;
+    box-shadow: 0 0 0 3px rgba(140,199,202,0.15);
+}
+
+.beach-room input[type="date"] {
+    padding: 10px;
+    border: 1px solid #c5e1df;
+    border-radius: 12px;
+    color: #527b82;
+    background: #fbffff;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.beach-button {
+    background: #82bfc1;
+    color: white;
+}
+
+.beach-button:hover {
+    background: #609fa4;
+}
+
+/* 保存成功的小提示 */
+
+.beach-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 35px;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(75,125,130,0.95);
+    color: white;
+    padding: 13px 22px;
+    border-radius: 25px;
+    font-size: 13px;
+    line-height: 1.7;
+    width: max-content;
+    max-width: 85%;
+    box-shadow: 0 5px 18px rgba(60,100,105,0.2);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.35s ease;
+    z-index: 999;
+    pointer-events: none;
+}
+
+.beach-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.saved-item {
+    background: #f0f8f4;
+    border-radius: 15px;
+    padding: 13px;
+    margin: 12px 0;
+    text-align: left;
+    line-height: 1.8;
+    font-size: 13px;
+    word-break: break-word;
+}
+
+.saved-item button {
+    font-size: 12px;
+    padding: 7px 13px;
+    margin: 8px 3px 0;
+}
+
+.delete-button {
+    background: #c9aaa0;
+}
+
+.empty-message {
+    font-size: 13px;
+    color: #91ada9;
+    padding: 15px 0;
+}
+
+.beach-back {
+    background: #8dbfc0;
+    margin-top: 15px;
+}
+
+.privacy-note {
+    font-size: 12px;
+    line-height: 2;
+    color: #729b99;
+    margin: 20px 5px 5px;
+    background: rgba(255,255,255,0.35);
+    border-radius: 15px;
+    padding: 12px 8px;
+}
+
+/* 动画 */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flicker {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(0.85) rotate(5deg);
+    }
+}
+
+@media (max-width: 380px) {
+
+    .gift-list {
+        gap: 6px;
+    }
+
+    .gift-box {
+        padding: 14px 3px;
+    }
+
+    .gift-icon {
+        font-size: 34px;
+    }
+
+    .beach-friends img {
+        width: 65px;
+        height: 65px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+
+/* 最后一份礼物：生日贺卡 */
+.final-page {
+    background: linear-gradient(180deg, #fff8ec 0%, #f8e8d8 100%);
+    border-radius: 24px;
+    padding: 28px 18px;
+    color: #795b43;
+    overflow: hidden;
+}
+.final-mascot {
+    width: 112px;
+    height: 132px;
+    margin: 12px auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: float 3s infinite ease-in-out;
+}
+.final-mascot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 18px;
+    filter: drop-shadow(0 8px 5px rgba(165,125,85,0.12));
+}
+.final-mascot::after {
+    content: '♡';
+    position: absolute;
+    right: -9px;
+    top: -8px;
+    color: #d99b9b;
+    font-size: 27px;
+}
+.final-intro { line-height: 2; font-size: 14px; margin: 15px 0 20px; }
+.final-card {
+    width: 100%;
+    max-width: 330px;
+    min-height: 190px;
+    margin: 20px auto;
+    padding: 25px 18px;
+    border: 2px solid #e7cda9;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #fffdf8, #f7e8d6);
+    box-shadow: 0 9px 22px rgba(121,91,67,0.12);
+    cursor: pointer;
+    transition: transform .3s, box-shadow .3s;
+    color: #987451;
+}
+.final-card:hover { transform: translateY(-5px) rotate(-1deg); box-shadow: 0 13px 26px rgba(121,91,67,0.16); }
+.final-card .card-icon { font-size: 48px; display: block; margin-bottom: 10px; }
+.final-card strong { font-size: 18px; }
+.final-card small { display: block; margin-top: 10px; color: #b49a7c; }
+.final-letter {
+    display: none;
+    text-align: left;
+    background: rgba(255,255,255,.78);
+    border: 1px solid #efdfc9;
+    border-radius: 20px;
+    padding: 23px 19px;
+    margin: 20px 0;
+    line-height: 2.1;
+    font-size: 14px;
+    animation: appear .7s ease;
+}
+.final-letter.show { display: block; }
+.final-letter h2 { text-align: center; color: #a77e54; font-size: 21px; margin-bottom: 15px; }
+.final-sign { text-align: right; color: #b08b68; margin-top: 15px; }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- 首页 -->
+
+<section class="page active" id="home">
+
+    <div class="bear">
+        <img src="rilakkuma.jpg"
+             alt="Rilakkuma"
+             onclick="showBearMessage()">
+    </div>
+
+    <div class="friends">
+        <div class="friend">
+            <img src="korilakkuma.jpg" alt="Korilakkuma">
+        </div>
+
+        <div class="friend">
+            <img src="kiiroitori.jpg" alt="Kiiroitori">
+        </div>
+    </div>
+
+    <h1>给你的生日惊喜</h1>
+
+    <div class="subtitle">
+        A LITTLE WORLD FULL OF HAPPINESS
+    </div>
+
+    <div class="message">
+        欢迎生日主角到来！<br>
+        今天这里有一份特别的惊喜等着你哦！
+    </div>
+
+    <div class="speech" id="speech">
+        点击轻松熊试试看 ♡
+    </div>
+
+    <br>
+
+    <button onclick="startJourney()">
+        开始探索 ♡
+    </button>
+
+</section>
+
+<!-- 生日派对 -->
+
+<section class="page" id="party">
+
+    <div style="font-size:50px;">🎉</div>
+
+    <h1>生日派对开始啦！</h1>
+
+    <div class="subtitle">
+        WELCOME TO YOUR BIRTHDAY PARTY
+    </div>
+
+    <div class="friends">
+
+        <div class="friend">
+            <img src="rilakkuma.jpg" alt="Rilakkuma">
+        </div>
+
+        <div class="friend">
+            <img src="korilakkuma.jpg" alt="Korilakkuma">
+        </div>
+
+        <div class="friend">
+            <img src="kiiroitori.jpg" alt="Kiiroitori">
+        </div>
+
+    </div>
+
+    <div class="message">
+        轻松熊和朋友们为你准备了一个蛋糕。<br>
+        快来许下今天的生日愿望吧！
+    </div>
+
+    <div class="cake-area">
+
+        <div class="candles">
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+        </div>
+
+        <div class="cake">
+            <div class="cake-frosting"></div>
+
+            <div class="strawberries">
+                <span>🍓</span>
+                <span>🍓</span>
+                <span>🍓</span>
+            </div>
+        </div>
+
+    </div>
+
+    <button onclick="blowCandles()" id="blowButton">
+        吹灭蜡烛 ♡
+    </button>
+
+    <div class="wish" id="wish">
+
+        <h2>生日快乐！！！🎂</h2>
+
+        May all your little wishes come true.
+
+        <br>
+
+        祝你在未来的每一天都可以遇见许多小小的幸福！<br>
+        And be the luckiest girl in the world！
+
+        <br><br>
+
+        <button onclick="goToGift()">
+            拆开下一份礼物 ♡
+        </button>
+
+    </div>
+
+</section>
+
+<!-- 礼物屋 -->
+
+<section class="page" id="gift">
+
+    <div style="font-size:50px;">🎁</div>
+
+    <h1>轻松熊的礼物屋</h1>
+
+    <div class="subtitle">
+        THREE LITTLE SURPRISES
+    </div>
+
+    <div class="message">
+        这里藏着三份小礼物。<br>
+        选择一个喜欢的盒子打开看看吧！
+    </div>
+
+    <div class="gift-list">
+
+        <div class="gift-box" onclick="openGift(1)">
+            <span class="gift-icon">🎁</span>
+            <span class="gift-name">小小的快乐</span>
+        </div>
+
+        <div class="gift-box" onclick="openGift(2)">
+            <span class="gift-icon">🎀</span>
+            <span class="gift-name">今日幸运签</span>
+        </div>
+
+        <div class="gift-box" onclick="openGift(3)">
+            <span class="gift-icon">💝</span>
+            <span class="gift-name">一个小秘密</span>
+        </div>
+
+    </div>
+
+    <div class="gift-content" id="gift1">
+
+        <div class="lucky-icon">🧸</div>
+
+        <h2>小小的快乐</h2>
+
+        希望你的生活里，<br>
+        总有一些不起眼的小事，<br>
+        能够让你开心一整天。♡
+
+    </div>
+
+    <div class="gift-content" id="gift2">
+
+        <div class="lucky-icon" id="luckyIcon">🍓</div>
+
+        <h2>今日幸运签</h2>
+
+        <div id="luckyText">
+            今天的幸运正在加载……
+        </div>
+
+        <button onclick="drawLucky()">
+            再抽一次 ♡
+        </button>
+
+    </div>
+
+    <div class="gift-content" id="gift3">
+
+        <div class="lucky-icon">✨</div>
+
+        <h2>一个小秘密</h2>
+
+        特别的日子因为特别的人而变得更加特别呢！！！
+
+        <br><br>
+
+        希望今天的你，<br>
+        能够收获很多很多快乐。
+
+    </div>
+
+    <button onclick="goToBeach()">
+        去海边看看 🏝️
+    </button>
+
+    <br>
+
+    <button onclick="goHome()">
+        返回小世界
+    </button>
+
+    <div class="footer">
+        A little surprise, just for you ♡
+    </div>
+
+</section>
+
+<!-- 第四阶段：海边的秘密基地 -->
+
+<section class="page" id="beach">
+
+<div class="beach-page">
+
+    <!-- 新增：漂浮泡泡装饰 -->
+
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+
+    <!-- 海边欢迎画面 -->
+
+    <div id="beachIntro" class="beach-intro">
+
+        <div style="font-size:38px;">🌊 🐚 ☀️</div>
+
+        <h1>海边的秘密基地</h1>
+
+        <div class="subtitle">
+            A LITTLE PLACE BY THE SEA
+        </div>
+
+        <div class="beach-friends">
+
+            <img src="rilakkuma.jpg" alt="Rilakkuma">
+            <img src="korilakkuma.jpg" alt="Korilakkuma">
+            <img src="kiiroitori.jpg" alt="Kiiroitori">
+
+        </div>
+
+        <div class="beach-decoration">
+            🐚 <span class="beach-sparkle">✨</span> ⭐ 🫧
+        </div>
+
+        <div class="beach-intro-text">
+
+            欢迎来到海边的小小秘密基地。<br>
+
+            今天的海风很温柔，<br>
+
+            不如把一些小小的心愿，留在这里吧。♡
+
+        </div>
+
+        <div class="ocean">
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+
+        <button class="beach-button" onclick="enterBeach()">
+            开始探索 ♡
+        </button>
+
+    </div>
+
+    <!-- 海边三个入口 -->
+
+    <div id="beachMain" style="display:none;">
+
+        <div class="beach-decoration">
+            <span class="beach-sparkle">✨</span> 🐚 🌟
+        </div>
+
+        <h1>今天想做些什么呢？</h1>
+
+        <div class="subtitle">
+            YOUR LITTLE CORNER BY THE SEA
+        </div>
+
+        <div class="ocean">
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+
+        <div class="beach-menu">
+
+            <div class="beach-card" onclick="showBeachRoom('wishes')">
+
+                <span class="beach-card-icon">🍾</span>
+
+                <strong>愿望漂流瓶</strong>
+
+                <small>把小小的愿望交给大海</small>
+
+            </div>
+
+            <div class="beach-card" onclick="showBeachRoom('diary')">
+
+                <span class="beach-card-icon">🐚</span>
+
+                <strong>贝壳信箱</strong>
+
+                <small>收藏今天的心情和小秘密</small>
+
+            </div>
+
+            <div class="beach-card" onclick="showBeachRoom('letter')">
+
+                <span class="beach-card-icon">🌙</span>
+
+                <strong>给未来的一封信</strong>
+
+                <small>留下一段话，送给未来的自己</small>
+
+            </div>
+
+        </div>
+
+        <!-- 愿望漂流瓶 -->
+
+        <div class="beach-room" id="room-wishes">
+
+            <div style="font-size:42px;">🍾 ⭐</div>
+
+            <h2>愿望漂流瓶</h2>
+
+            <p>
+                有没有什么小小的愿望，<br>
+                想交给大海替你收藏呢？
+            </p>
+
+            <textarea id="wishInput"
+                placeholder="在这里写下你的愿望吧……"></textarea>
+
+            <button class="beach-button" onclick="saveWish()">
+                把愿望交给大海 ♡
+            </button>
+
+            <div id="wishList"></div>
+
+        </div>
+
+        <!-- 贝壳信箱 -->
+
+        <div class="beach-room" id="room-diary">
+
+            <div style="font-size:42px;">🐚 💌</div>
+
+            <h2>贝壳信箱</h2>
+
+            <p>
+                今天有什么想说的吗？<br>
+                开心的事情、烦恼，或者随便写点什么都可以。
+            </p>
+
+            <textarea id="diaryInput"
+                placeholder="写下今天的心情吧……"></textarea>
+
+            <button class="beach-button" onclick="saveDiary()">
+                收藏这份心情 ♡
+            </button>
+
+            <div id="diaryList"></div>
+
+        </div>
+
+        <!-- 时光胶囊 -->
+
+        <div class="beach-room" id="room-letter">
+
+            <div style="font-size:42px;">🌙 ✉️</div>
+
+            <h2>给未来的一封信</h2>
+
+            <p>
+                想象一下，未来的某一天，<br>
+                你重新打开这封信时，会对自己说些什么呢？
+            </p>
+
+            <textarea id="letterInput"
+                placeholder="亲爱的未来的自己……"></textarea>
+
+            <p style="margin-top:15px;">
+                选择一个希望重新打开信件的日期：
+            </p>
+
+            <input type="date" id="letterDate">
+
+            <br>
+
+            <button class="beach-button" onclick="saveLetter()">
+                把信交给未来的自己 ♡
+            </button>
+
+            <div id="letterList"></div>
+
+        </div>
+
+        <div class="privacy-note">
+            ♡ 放心，这里是你一个人的角落，<br>
+            我是看不到你写的内容的哦。
+        </div>
+
+    </div>
+
+    <button class="beach-back" onclick="backToGift()">
+        返回礼物屋
+    </button>
+
+    <br>
+    <button onclick="goToFinalGift()" style="background:#c9a77d; margin-top:14px;">
+        还有一份小礼物想送给你 ♡
+    </button>
+
+</div>
+
+</section>
+
+<!-- 最后一份礼物：生日贺卡 -->
+<section class="page" id="finalGift">
+    <div class="final-page">
+        <div style="font-size:32px;">🎀 ✨ 🎀</div>
+        <div class="final-mascot" aria-label="我的卡通形象"><img src="my-cartoon.jpg" alt="我的卡通形象"></div>
+        <h1>我也有一份小礼物送给你</h1>
+        <div class="subtitle">A LITTLE NOTE JUST FOR YOU</div>
+        <div class="final-intro">
+            走到这里，说明你已经探索完这个小小的生日世界啦。<br>
+            在离开之前，还有一张贺卡想亲手交给你。♡
+        </div>
+        <div class="final-card" role="button" tabindex="0" onclick="openFinalCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFinalCard();}">
+            <span class="card-icon">💌</span>
+            <strong>给特别的你</strong>
+            <small>轻轻点开，看看里面写了什么吧 ♡</small>
+        </div>
+        <div class="final-letter" id="finalLetter">
+            <h2>生日快乐！！！🎂</h2>
+            <p>哈喽彦廷，不知道你看完前面的喜不喜欢呢？</p>
+            <p>虽然我们认识的时间不长，但是在和你聊天的过程中可以感觉到你是一个很好的、认真的、有自己想法的女孩子。</p>
+            <p>我觉得每个人在自己生日那天都应当是最特别的，希望你看到这个网页之后会更加觉得。</p>
+            <p>很幸运可以成为你今年生日的小小一部分，在这里祝你生日快乐！心想事成！</p>
+            <p>And,希望可以发明出让你10分钟就到家的地铁！</p>
+        </div>
+        <button onclick="goHome()" style="margin-top:12px;">回到小世界首页 ♡</button>
+    </div>
+</section>
+
+</div>
+
+<!-- 新增：温柔的保存提示 -->
+
+<div class="beach-toast" id="beachToast"></div>
+
+<script>
+
+/* 首页随机对话 */
+
+function showBearMessage() {
+
+    const messages = [
+        "今天也要开开心心哦！",
+        "今天你是全世界最幸运之人。",
+        "生日快乐！！！今天你最大！",
+        "希望你每天都能遇到小小的幸福。",
+        "累了的话，就休息一下吧 ♡",
+        "今天也有人希望你开心呢。"
+    ];
+
+    const index = Math.floor(Math.random() * messages.length);
+
+    document.getElementById("speech").innerText =
+        messages[index];
+
+}
+
+/* 页面切换 */
+
+function switchPage(id) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+}
+
+/* 开始探索 */
+
+function startJourney() {
+    switchPage("party");
+}
+
+/* 吹灭蜡烛 */
+
+function blowCandles() {
+
+    document.querySelectorAll(".candle").forEach(candle => {
+        candle.classList.add("out");
+    });
+
+    document.getElementById("wish").classList.add("show");
+
+    document.getElementById("blowButton").style.display = "none";
+
+}
+
+/* 进入礼物屋 */
+
+function goToGift() {
+    switchPage("gift");
+}
+
+/* 打开礼物 */
+
+function openGift(number) {
+
+    const contents = document.querySelectorAll(".gift-content");
+
+    contents.forEach(content => {
+        content.classList.remove("show");
+    });
+
+    const selected = document.getElementById("gift" + number);
+
+    selected.classList.add("show");
+
+    const boxes = document.querySelectorAll(".gift-box");
+
+    boxes[number - 1].classList.add("opened");
+
+    if (number === 2) {
+        drawLucky();
+    }
+
+}
+
+/* 幸运签 */
+
+function drawLucky() {
+
+    const luckyItems = [
+
+        {
+            icon: "🍓",
+            text: "今日幸运物：草莓牛奶！"
+        },
+
+        {
+            icon: "🌼",
+            text: "今日幸运色：奶油黄！"
+        },
+
+        {
+            icon: "☁️",
+            text: "今日幸运事件：遇见一件开心的小事！"
+        },
+
+        {
+            icon: "🍰",
+            text: "今日幸运指数：100%！"
+        },
+
+        {
+            icon: "🏝️",
+            text: "寿星当然是今天最特别的人！"
+        }
+
+    ];
+
+    const index = Math.floor(Math.random() * luckyItems.length);
+
+    document.getElementById("luckyIcon").innerText =
+        luckyItems[index].icon;
+
+    document.getElementById("luckyText").innerText =
+        luckyItems[index].text;
+
+}
+
+/* 返回首页 */
+
+function goHome() {
+    switchPage("home");
+}
+
+/* =================================
+   海边秘密基地功能
+================================= */
+
+/* 新增：显示温柔的小提示 */
+
+let toastTimer;
+
+function showBeachToast(message) {
+
+    const toast = document.getElementById("beachToast");
+
+    toast.innerText = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(function() {
+        toast.classList.remove("show");
+    }, 2600);
+
+}
+
+/* 进入海边 */
+
+function goToBeach() {
+
+    document.getElementById("beachIntro").style.display = "block";
+    document.getElementById("beachMain").style.display = "none";
+
+    switchPage("beach");
+
+}
+
+/* 进入海边 */
+
+function enterBeach() {
+
+    document.getElementById("beachIntro").style.display = "none";
+    document.getElementById("beachMain").style.display = "block";
+
+}
+
+/* 打开海边的小房间 */
+
+function showBeachRoom(name) {
+
+    document.querySelectorAll(".beach-room").forEach(room => {
+        room.classList.remove("show");
+    });
+
+    document.getElementById("room-" + name).classList.add("show");
+
+    if (name === "wishes") {
+        displayWishes();
+    }
+
+    if (name === "diary") {
+        displayDiaries();
+    }
+
+    if (name === "letter") {
+        displayLetters();
+    }
+
+}
+
+/* 本地数据读取 */
+
+function getSavedData(key) {
+
+    try {
+        return JSON.parse(localStorage.getItem(key)) || [];
+    } catch (error) {
+        return [];
+    }
+
+}
+
+/* 愿望漂流瓶 */
+
+function saveWish() {
+
+    const input = document.getElementById("wishInput");
+
+    const text = input.value.trim();
+
+    if (!text) {
+        showBeachToast("先写下一个小小的愿望吧！♡");
+        return;
+    }
+
+    const wishes = getSavedData("beachWishes");
+
+    wishes.push({
+        text: text,
+        date: new Date().toLocaleDateString()
+    });
+
+    localStorage.setItem("beachWishes", JSON.stringify(wishes));
+
+    input.value = "";
+
+    displayWishes();
+
+    showBeachToast("🍾 愿望已经被轻松熊悄悄收藏起来啦！♡");
+
+}
+
+function displayWishes() {
+
+    const wishes = getSavedData("beachWishes");
+
+    const list = document.getElementById("wishList");
+
+    list.innerHTML = "";
+
+    if (wishes.length === 0) {
+
+        list.innerHTML =
+            '<div class="empty-message">这里还没有漂流瓶哦。♡</div>';
+
+        return;
+
+    }
+
+    wishes.forEach((wish, index) => {
+
+        const item = document.createElement("div");
+
+        item.className = "saved-item";
+
+        const text = document.createElement("div");
+        text.textContent = "🍾 " + wish.text;
+
+        const date = document.createElement("small");
+        date.textContent = wish.date;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "删除";
+        deleteButton.onclick = function() {
+            deleteWish(index);
+        };
+
+        item.appendChild(text);
+        item.appendChild(date);
+        item.appendChild(document.createElement("br"));
+        item.appendChild(deleteButton);
+
+        list.appendChild(item);
+
+    });
+
+}
+
+function deleteWish(index) {
+
+    const wishes = getSavedData("beachWishes");
+
+    wishes.splice(index, 1);
+
+    localStorage.setItem("beachWishes", JSON.stringify(wishes));
+
+    displayWishes();
+
+    showBeachToast("漂流瓶已经轻轻放回大海啦。♡");
+
+}
+
+/* 贝壳信箱 */
+
+function saveDiary() {
+
+    const input = document.getElementById("diaryInput");
+
+    const text = input.value.trim();
+
+    if (!text) {
+        showBeachToast("写下一点今天的心情吧！♡");
+        return;
+    }
+
+    const diaries = getSavedData("beachDiaries");
+
+    diaries.push({
+        text: text,
+        date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("beachDiaries", JSON.stringify(diaries));
+
+    input.value = "";
+
+    displayDiaries();
+
+    showBeachToast("🐚 这份小小的心情，已经被好好收藏啦。♡");
+
+}
+
+function displayDiaries() {
+
+    const diaries = getSavedData("beachDiaries");
+
+    const list = document.getElementById("diaryList");
+
+    list.innerHTML = "";
+
+    if (diaries.length === 0) {
+
+        list.innerHTML =
+            '<div class="empty-message">信箱还空着呢。♡</div>';
+
+        return;
+
+    }
+
+    diaries.forEach((diary, index) => {
+
+        const item = document.createElement("div");
+
+        item.className = "saved-item";
+
+        const text = document.createElement("div");
+        text.textContent = "🐚 " + diary.text;
+
+        const date = document.createElement("small");
+        date.textContent = diary.date;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "删除";
+        deleteButton.onclick = function() {
+            deleteDiary(index);
+        };
+
+        item.appendChild(text);
+        item.appendChild(date);
+        item.appendChild(document.createElement("br"));
+        item.appendChild(deleteButton);
+
+        list.appendChild(item);
+
+    });
+
+}
+
+function deleteDiary(index) {
+
+    const diaries = getSavedData("beachDiaries");
+
+    diaries.splice(index, 1);
+
+    localStorage.setItem("beachDiaries", JSON.stringify(diaries));
+
+    displayDiaries();
+
+    showBeachToast("这份心情已经从信箱中取出啦。♡");
+
+}
+
+/* 给未来的一封信 */
+
+function saveLetter() {
+
+    const input = document.getElementById("letterInput");
+
+    const text = input.value.trim();
+
+    const date = document.getElementById("letterDate").value;
+
+    if (!text) {
+        showBeachToast("先写下想对未来的自己说的话吧！♡");
+        return;
+    }
+
+    if (!date) {
+        showBeachToast("选择一个未来的日期吧！♡");
+        return;
+    }
+
+    const selectedDate = new Date(date + "T00:00:00");
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (selectedDate <= today) {
+        showBeachToast("请选择今天之后的日期哦！");
+        return;
+    }
+
+    const letters = getSavedData("beachLetters");
+
+    letters.push({
+        text: text,
+        date: date,
+        created: new Date().toLocaleDateString()
+    });
+
+    localStorage.setItem("beachLetters", JSON.stringify(letters));
+
+    input.value = "";
+    document.getElementById("letterDate").value = "";
+
+    displayLetters();
+
+    showBeachToast("💌 这封信已经交给未来的你啦！");
+
+}
+
+function displayLetters() {
+
+    const letters = getSavedData("beachLetters");
+
+    const list = document.getElementById("letterList");
+
+    list.innerHTML = "";
+
+    if (letters.length === 0) {
+
+        list.innerHTML =
+            '<div class="empty-message">还没有写给未来的信呢。♡</div>';
+
+        return;
+
+    }
+
+    letters.forEach((letter, index) => {
+
+        const item = document.createElement("div");
+
+        item.className = "saved-item";
+
+        const title = document.createElement("strong");
+        title.textContent = "✉️ 写给未来的自己";
+
+        const date = document.createElement("div");
+        date.textContent = "开启日期：" + letter.date;
+
+        const status = document.createElement("div");
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const unlockDate = new Date(letter.date + "T00:00:00");
+
+        if (today >= unlockDate) {
+
+            status.textContent = "🌙 这封信已经可以打开啦！";
+
+            const openButton = document.createElement("button");
+            openButton.textContent = "打开信件";
+            openButton.onclick = function() {
+                alert(letter.text);
+            };
+
+            item.appendChild(title);
+            item.appendChild(date);
+            item.appendChild(status);
+            item.appendChild(openButton);
+
+        } else {
+
+            status.textContent = "🔒 未来的某一天再来看看吧。";
+
+            item.appendChild(title);
+            item.appendChild(date);
+            item.appendChild(status);
+
+        }
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "删除";
+        deleteButton.onclick = function() {
+            deleteLetter(index);
+        };
+
+        item.appendChild(deleteButton);
+
+        list.appendChild(item);
+
+    });
+
+}
+
+function deleteLetter(index) {
+
+    const letters = getSavedData("beachLetters");
+
+    letters.splice(index, 1);
+
+    localStorage.setItem("beachLetters", JSON.stringify(letters));
+
+    displayLetters();
+
+    showBeachToast("这封信已经从时光胶囊中取出啦。♡");
+
+}
+
+/* 打开最后一份生日礼物 */
+
+function goToFinalGift() {
+    switchPage("finalGift");
+}
+
+function openFinalCard() {
+    document.getElementById("finalLetter").classList.add("show");
+    document.querySelector(".final-card").style.display = "none";
+}
+
+/* 返回礼物屋 */
+
+function backToGift() {
+
+    switchPage("gift");
+
+}
+
+</script>
+
+</body>
+</html>
